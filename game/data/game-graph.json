@@ -1,0 +1,512 @@
+{
+ "start": "D1",
+ "initialState": {
+  "razum": 4,
+  "kolega": false,
+  "uzbuna": false,
+  "zapisnik": false,
+  "spisak": false,
+  "traka": false,
+  "kljuc": false,
+  "sluzbenica": false,
+  "asistent": false,
+  "domar": false,
+  "grana": null
+ },
+ "endings": {
+  "END_ODJEK": "ODJEK",
+  "END_KVORUM": "KVORUM",
+  "END_EHO": "EHO",
+  "END_ISTINA": "ISTINA",
+  "END_TISINA": "TISINA"
+ },
+ "nodes": {
+  "D1": {
+   "id": "D1",
+   "title": "Amfiteatar: zvuk ispod poda",
+   "scene": "D1",
+   "options": [
+    {
+     "key": "A",
+     "label": "Tiho ustani i izađi",
+     "next": "D2",
+     "set": {
+      "kolega": false
+     }
+    },
+    {
+     "key": "B",
+     "label": "Glasno upitaj: Da li iko ovo čuje?",
+     "next": "D2",
+     "set": {
+      "kolega": true
+     }
+    }
+   ]
+  },
+  "D2": {
+   "id": "D2",
+   "title": "Hodnik: biranje grane",
+   "scene": "D2",
+   "options": [
+    {
+     "key": "A",
+     "label": "Studentska služba",
+     "next": "P1",
+     "set": {
+      "grana": "papir"
+     }
+    },
+    {
+     "key": "B",
+     "label": "Računarska sala",
+     "next": "K1",
+     "set": {
+      "grana": "kod"
+     }
+    },
+    {
+     "key": "C",
+     "label": "Stepenice u podrum",
+     "next": "T1",
+     "set": {
+      "grana": "tunel"
+     }
+    }
+   ]
+  },
+  "P1": {
+   "id": "P1",
+   "title": "Služba",
+   "scene": "P1",
+   "options": [
+    {
+     "key": "A",
+     "label": "Reci joj iskreno šta čuješ",
+     "next": "P2",
+     "set": {
+      "sluzbenica": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Sačekaj da se okrene i uzmi ključ",
+     "next": "P3",
+     "set": {
+      "uzbuna": true
+     }
+    },
+    {
+     "key": "C",
+     "label": "Pitaj je za Profesora",
+     "next": "P4"
+    }
+   ]
+  },
+  "P2": {
+   "id": "P2",
+   "title": "Arhiva, soba 21",
+   "scene": "P2",
+   "options": [
+    {
+     "key": "A",
+     "label": "Otvori fioku 1986",
+     "next": "P5",
+     "set": {
+      "zapisnik": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Otvori fioku 1981",
+     "next": "P5",
+     "set": {
+      "spisak": true
+     },
+     "razum": -1
+    },
+    {
+     "key": "C",
+     "label": "Ne diraj fioke. Pitaj Službenicu za Profesora",
+     "next": "P4"
+    }
+   ]
+  },
+  "P3": {
+   "id": "P3",
+   "title": "Arhiva, veče",
+   "scene": "P3",
+   "options": [
+    {
+     "key": "A",
+     "label": "Sakrij se iza polica i posmatraj",
+     "next": "P5",
+     "set": {
+      "zapisnik": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Suoči se s Profesorom",
+     "next": "END_KVORUM"
+    },
+    {
+     "key": "C",
+     "label": "Beži",
+     "next": "END_TISINA"
+    }
+   ]
+  },
+  "P4": {
+   "id": "P4",
+   "title": "Kancelarija Profesora",
+   "scene": "P4",
+   "options": [
+    {
+     "key": "A",
+     "label": "Pristani na probni sluh",
+     "next": "END_KVORUM"
+    },
+    {
+     "key": "B",
+     "label": "Odbij, ali uzmi pozivnicu",
+     "next": "P5",
+     "set": {
+      "spisak": true
+     }
+    },
+    {
+     "key": "C",
+     "label": "Pretraži kancelariju dok je izašao",
+     "next": "P3",
+     "set": {
+      "uzbuna": true
+     }
+    }
+   ]
+  },
+  "P5": {
+   "id": "P5",
+   "title": "Amfiteatar u ponoć (finale Papir)",
+   "scene": "P5",
+   "options": [
+    {
+     "key": "A",
+     "label": "Čitaj Zapisnik naglas i najavi da ćeš sutra doći kod dekana",
+     "next": "END_ISTINA",
+     "requires": "zapisnik && !uzbuna"
+    },
+    {
+     "key": "B",
+     "label": "Pročitaj redom uloge sa Spiska i pozovi Kolegu u krug",
+     "next": "END_EHO",
+     "requires": "spisak && kolega && !uzbuna"
+    },
+    {
+     "key": "C",
+     "label": "Uđi u krug",
+     "next": "END_KVORUM"
+    },
+    {
+     "key": "D",
+     "label": "Ćuti i odlazi",
+     "next": "END_TISINA"
+    },
+    {
+     "key": "E",
+     "label": "Idi ka zvuku",
+     "next": "END_ODJEK",
+     "requires": "razum < 4"
+    }
+   ],
+   "final": true
+  },
+  "K1": {
+   "id": "K1",
+   "title": "Računarska sala: terminal",
+   "scene": "K1",
+   "options": [
+    {
+     "key": "A",
+     "label": "Unesi ritam: dugo, kratko, kratko, dugo",
+     "next": "K2"
+    },
+    {
+     "key": "B",
+     "label": "Probaj sve kombinacije dok ne uspe",
+     "next": "K3",
+     "set": {
+      "uzbuna": true
+     },
+     "razum": -1
+    },
+    {
+     "key": "C",
+     "label": "Pozovi Asistenta da ti pomogne",
+     "next": "K4",
+     "set": {
+      "asistent": true
+     }
+    }
+   ]
+  },
+  "K2": {
+   "id": "K2",
+   "title": "Terminal otvoren",
+   "scene": "K2",
+   "options": [
+    {
+     "key": "A",
+     "label": "Presnimi Traku",
+     "next": "K5",
+     "set": {
+      "traka": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Slušaj do kraja",
+     "next": "END_ODJEK"
+    },
+    {
+     "key": "C",
+     "label": "Kopiraj spisak članova",
+     "next": "K5",
+     "set": {
+      "spisak": true
+     }
+    }
+   ]
+  },
+  "K3": {
+   "id": "K3",
+   "title": "Asistent te zatiče",
+   "scene": "K3",
+   "options": [
+    {
+     "key": "A",
+     "label": "Reci mu istinu",
+     "next": "K4",
+     "set": {
+      "asistent": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Slaži da radiš projekat za predmet",
+     "next": "K5"
+    },
+    {
+     "key": "C",
+     "label": "Beži",
+     "next": "END_TISINA"
+    }
+   ]
+  },
+  "K4": {
+   "id": "K4",
+   "title": "Asistentova kancelarija",
+   "scene": "K4",
+   "options": [
+    {
+     "key": "A",
+     "label": "Idite zajedno do predajnika",
+     "next": "K5",
+     "set": {
+      "asistent": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Uzmi disketu i traku i idi sam",
+     "next": "K5",
+     "set": {
+      "traka": true,
+      "asistent": false
+     }
+    }
+   ]
+  },
+  "K5": {
+   "id": "K5",
+   "title": "Predajnik u šumi (finale Kod)",
+   "scene": "K5",
+   "options": [
+    {
+     "key": "A",
+     "label": "Pusti Traku u eter",
+     "next": "END_ISTINA",
+     "requires": "traka && !uzbuna"
+    },
+    {
+     "key": "B",
+     "label": "Ugasi predajnik",
+     "next": "END_EHO",
+     "requires": "asistent && !uzbuna"
+    },
+    {
+     "key": "C",
+     "label": "Pridruži se Kvorumu: javi se na mikrofon",
+     "next": "END_KVORUM"
+    },
+    {
+     "key": "D",
+     "label": "Obriši sve i izađi",
+     "next": "END_TISINA"
+    },
+    {
+     "key": "E",
+     "label": "Pritisni crveni prekidač",
+     "next": "END_ODJEK",
+     "requires": "razum < 4"
+    }
+   ],
+   "final": true
+  },
+  "T1": {
+   "id": "T1",
+   "title": "Vrata podruma",
+   "scene": "T1",
+   "options": [
+    {
+     "key": "A",
+     "label": "Reci mu iskreno šta čuješ i zatraži da te pusti",
+     "next": "T2",
+     "set": {
+      "domar": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Zaobiđi ga kroz servisni prozor",
+     "next": "T3",
+     "set": {
+      "uzbuna": true
+     }
+    },
+    {
+     "key": "C",
+     "label": "Ne ulazi. Izađi napolje i pređi bulevar do šume",
+     "next": "T4"
+    }
+   ]
+  },
+  "T2": {
+   "id": "T2",
+   "title": "Raskrsnica ispod bulevara",
+   "scene": "T2",
+   "options": [
+    {
+     "key": "A",
+     "label": "Arhivski hodnik",
+     "next": "T5",
+     "set": {
+      "zapisnik": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Hodnik čuvara",
+     "next": "T3"
+    },
+    {
+     "key": "C",
+     "label": "Kanal uz Domara",
+     "next": "T4"
+    }
+   ]
+  },
+  "T3": {
+   "id": "T3",
+   "title": "Hodnik čuvara (zagonetka)",
+   "scene": "T3",
+   "options": [
+    {
+     "key": "A",
+     "label": "Levo",
+     "next": "T5",
+     "set": {
+      "kljuc": true
+     }
+    },
+    {
+     "key": "B",
+     "label": "Pravo",
+     "next": "T4",
+     "set": {
+      "uzbuna": true
+     },
+     "razum": -1
+    },
+    {
+     "key": "C",
+     "label": "Desno",
+     "next": "T4",
+     "set": {
+      "uzbuna": true
+     },
+     "razum": -1
+    }
+   ]
+  },
+  "T4": {
+   "id": "T4",
+   "title": "Rub šume",
+   "scene": "T4",
+   "options": [
+    {
+     "key": "A",
+     "label": "Prati svetlo",
+     "next": "T5"
+    },
+    {
+     "key": "B",
+     "label": "Pozovi Kolegu",
+     "next": "T5",
+     "requires": "kolega"
+    },
+    {
+     "key": "C",
+     "label": "Ostani na putu i čekaj jutro",
+     "next": "END_TISINA"
+    }
+   ]
+  },
+  "T5": {
+   "id": "T5",
+   "title": "Ritual u šumi (finale Tunel)",
+   "scene": "T5",
+   "options": [
+    {
+     "key": "A",
+     "label": "Suoči Profesora i iznesi dokaz",
+     "next": "END_ISTINA",
+     "requires": "(zapisnik || kolega) && !uzbuna"
+    },
+    {
+     "key": "B",
+     "label": "Zapečati ulaz brvnare",
+     "next": "END_EHO",
+     "requires": "(kljuc || domar) && !uzbuna"
+    },
+    {
+     "key": "C",
+     "label": "Uđi u krug",
+     "next": "END_KVORUM"
+    },
+    {
+     "key": "D",
+     "label": "Beži",
+     "next": "END_TISINA"
+    },
+    {
+     "key": "E",
+     "label": "Idi dublje, ka zvuku",
+     "next": "END_ODJEK",
+     "requires": "razum < 4"
+    }
+   ],
+   "final": true
+  }
+ }
+}

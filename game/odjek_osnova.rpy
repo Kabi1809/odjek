@@ -1,0 +1,373 @@
+## ODJEK - osnova igre: stanje, likovi, zvuk, prelazi, ekrani (HUD, odluke,
+## izbor lika, efekti). Priča je u script.rpy, logika u data/game-graph.json.
+
+init -10 python:
+    import json
+    import odjek_motor as motor
+
+    with renpy.open_file("data/game-graph.json") as _f:
+        GRAF = json.loads(_f.read().decode("utf-8-sig"))
+
+    renpy.music.register_channel("ritam", mixer="music", loop=True, tight=True)
+    renpy.music.register_channel("ambijent", mixer="sfx", loop=True, tight=True)
+
+    ## Igrivi likovi: ključ foldera, ime, rod (za imena slika), opis.
+    LIKOVI = [
+        ("marija", "Marija", "z", u"Četvrta godina. Sedi uz prozor i primeti sve što joj se ne želi reći."),
+        ("andjelija", "Anđelija", "z", u"Četvrta godina. Ume da ostane tiha duže nego što je ugodno."),
+        ("pavle", "Pavle", "m", u"Četvrta godina. Sve zapisuje, i ono što ne razume."),
+        ("andrija", "Andrija", "m", u"Četvrta godina. Ne ostaje tamo gde bi svi ostali."),
+        ("aleksa", "Aleksa", "m", u"Četvrta godina. Pita ono što drugi ne smeju da pitaju."),
+    ]
+    _IZRAZI = {
+        "z": {"neutral": "neutralna", "strah": "uplasena", "srecan": "srecna", "ljut": "ljuta"},
+        "m": {"neutral": "neutralan", "strah": "uplasen", "srecan": "srecan", "ljut": "ljut"},
+    }
+
+    def portret(kljuc, izraz="neutral"):
+        rod = "m"
+        for k, _ime, r, _o in LIKOVI:
+            if k == kljuc:
+                rod = r
+        ime = "%s %s krupno spreda" % (kljuc, _IZRAZI[rod][izraz])
+        if renpy.has_image(ime, exact=True):
+            return ime
+        return "%s %s krupno spreda" % (kljuc, _IZRAZI[rod]["neutral"])
+
+    ## Scene: pozadina, sat, ambijent, jačina ritma (raste kroz igru).
+    SCENE = {
+        "0":  dict(bg="bg hol", sat="09:40", amb="hol", ritam=0.0),
+        "D1": dict(bg="cg amfiteatar", sat="10:05", amb="amfiteatar", ritam=0.20),
+        "D2": dict(bg="bg hodnik", sat="10:12", amb="hodnik", ritam=0.35),
+        "P1": dict(bg="cg studentska_sluzba", sat="14:20", amb="sluzba", ritam=0.40),
+        "P2": dict(bg="bg arhiva_soba_21", sat="15:10", amb="arhiva", ritam=0.50),
+        "P3": dict(bg="bg arhiva_nocu", sat="18:30", amb="arhiva_vece", ritam=0.65),
+        "P4": dict(bg="cg kancelarija_profesora", sat="16:00", amb="kancelarija", ritam=0.0),
+        "P5": dict(bg="bg amfiteatar_ponoc", sat="23:50", amb=None, ritam=0.90),
+        "K1": dict(bg="bg racunarska_sala", sat="14:30", amb="racunari", ritam=0.40),
+        "K2": dict(bg="bg otvoren_terminal", sat="14:50", amb="terminal", ritam=0.60),
+        "K3": dict(bg="cg ulaz_u_salu", sat="15:05", amb="alarm", ritam=0.55),
+        "K4": dict(bg="cg radio_i_mapa", sat="15:20", amb="radio", ritam=0.55),
+        "K5": dict(bg="bg predajnik", sat="23:30", amb="suma", ritam=0.90),
+        "T1": dict(bg="cg vrata_podruma", sat="16:50", amb="podrum", ritam=0.60),
+        "T2": dict(bg="cg raskrsnica_ispod_bulevara", sat="17:30", amb="tunel", ritam=0.65),
+        "T3": dict(bg="bg hodnik_cuvara", sat="18:10", amb="cuvari", ritam=0.70),
+        "T4": dict(bg="bg rub_sume", sat="20:30", amb="suma", ritam=0.75),
+        "T5": dict(bg="bg sumska_cistina", sat="23:45", amb="vatra", ritam=0.95),
+    }
+
+    ## Pitanje iznad opcija u svakoj odluci.
+    PITANJA = {
+        "D1": u"Šta radiš?", "D2": u"Kuda?", "P1": u"Šta joj kažeš?",
+        "P2": u"Koju fioku otvaraš?", "P3": u"Šta radiš?", "P4": u"Šta kažeš?",
+        "P5": u"Šta radiš?", "K1": u"Terminal traži lozinku.", "K2": u"Šta radiš sa zapisom?",
+        "K3": u"Šta mu kažeš?", "K4": u"Šta radiš?", "K5": u"Šta radiš?",
+        "T1": u"Ulaziš li u podrum?", "T2": u"Kuda?", "T3": u"Koja vrata?",
+        "T4": u"Šta radiš?", "T5": u"Šta radiš?",
+    }
+
+    ## Mesto finala/odluke iz koje se ulazi u kraj (za uvode krajeva).
+    MESTO_BG = {
+        "P3": "arhiva_nocu", "P4": "kancelarija_profesora", "P5": "amfiteatar_ponoc",
+        "K2": "otvoren_terminal", "K3": "ulaz_u_salu", "K5": "predajnik",
+        "T4": "rub_sume", "T5": "sumska_cistina",
+    }
+
+    def pozadina(ime):
+        """Kad je razum izgubljen, scena se tiho menja u plavu varijantu."""
+        if st.get("razum", 4) < 4 and renpy.has_image(ime + " plavo", exact=True):
+            return ime + " plavo"
+        return ime
+
+    def mesto(sa_likovima=False):
+        cvor = ulaz[:2] if ulaz else "P5"
+        osnova = MESTO_BG.get(cvor, "amfiteatar_ponoc")
+        if sa_likovima and renpy.has_image("cg " + osnova, exact=True):
+            return "cg " + osnova
+        return "bg " + osnova
+
+    def razum_izgubljen():
+        return st.get("razum", 4) < 4
+
+    def predmeti_hud():
+        out = []
+        for k, ime in (("zapisnik", u"ZAPISNIK"), ("spisak", u"SPISAK"), ("traka", u"TRAKA"), ("kljuc", u"KLJUČ")):
+            if st.get(k):
+                out.append(ime)
+        return out
+
+    def saveznici_hud():
+        out = []
+        for k, ime in (("kolega", u"Kolega"), ("sluzbenica", u"Službenica"), ("asistent", u"Asistent"), ("domar", u"Domar")):
+            if st.get(k):
+                out.append(ime)
+        return out
+
+    def opcije_za(cvor_id):
+        out = []
+        for o in GRAF["nodes"][cvor_id]["options"]:
+            ok = motor.opcija_dostupna(o, st)
+            out.append(dict(key=o["key"], label=o["label"], ok=ok,
+                            razlog=None if ok else motor.razlog(cvor_id, o, st)))
+        return out
+
+    def postavi_sat(cvor_id):
+        global sat
+        novi = SCENE[cvor_id]["sat"]
+        # Kad je razum izgubljen, sat ponekad stane: ostaje staro vreme.
+        if razum_izgubljen() and sat and renpy.random.random() < 0.5:
+            return
+        sat = novi
+
+## Stanje igre (kopija initialState iz game-graph.json).
+default st = {}
+default IME = ""
+default igrac = "marija"
+default izraz = "neutral"
+default sat = ""
+default ulaz = ""
+default cvor = ""
+default persistent.krajevi = set()
+default persistent.efekat_zrno = True
+default persistent.efekat_vinjeta = True
+default persistent.efekat_linije = True
+
+## Likovi. Igrač nema rod; sporedni likovi imaju samo uloge.
+define kolega = Character("Kolega", who_color="#d9b45f")
+define profesor = Character("Profesor", who_color="#c9a0a0")
+define sluzbenica = Character("Službenica", who_color="#d9b45f")
+define asistent = Character("Asistent", who_color="#8fc7b0")
+define domar = Character("Domar", who_color="#c2b28f")
+define glas = Character("Glas", who_color="#9a9a9a")
+define cuvar1 = Character("Čuvar 1", who_color="#a7a7a0")
+define cuvar2 = Character("Čuvar 2", who_color="#a7a7a0")
+define cuvar3 = Character("Čuvar 3", who_color="#a7a7a0")
+define ti = Character("[IME]", who_color="#e6e6e0")
+
+## Prelazi: fade u crno oko 800 ms.
+define fade_crno = Fade(0.4, 0.0, 0.4)
+define fade_spor = Fade(1.0, 0.5, 1.0)
+
+transform mutno:
+    blur 14
+    matrixcolor SaturationMatrix(0.6) * BrightnessMatrix(-0.05)
+
+transform tamno:
+    matrixcolor SaturationMatrix(0.5) * BrightnessMatrix(-0.32)
+
+transform jako_svetlo:
+    matrixcolor BrightnessMatrix(0.16) * ContrastMatrix(1.15)
+
+transform toplo:
+    matrixcolor TintMatrix("#ffe2b8")
+
+transform pojava(y=0.5, trajanje=2.0):
+    xalign 0.5 yalign y alpha 0.0
+    linear trajanje alpha 1.0
+
+transform portret_mali:
+    fit "contain" xysize (230, 230)
+
+## Zrno: četiri sličice šuma koje se smenjuju.
+image zrno:
+    "gui/odjek/zrno1.png"
+    zoom 2.0
+    pause 0.08
+    "gui/odjek/zrno2.png"
+    zoom 2.0
+    pause 0.08
+    "gui/odjek/zrno3.png"
+    zoom 2.0
+    pause 0.08
+    "gui/odjek/zrno4.png"
+    zoom 2.0
+    pause 0.08
+    repeat
+
+################################################################################
+## Pomoćne labele
+################################################################################
+
+## Ulazak u scenu: pozadina, sat, ambijent i ritam.
+label udji(cvor_id):
+    $ cvor = cvor_id
+    $ _s = SCENE[cvor_id]
+    if not motor.cvor_dozvoljen(cvor_id, st):
+        ## Zaključana grana: ovo se ne dešava u normalnoj igri.
+        $ renpy.full_restart()
+    scene expression pozadina(_s["bg"]) with fade_crno
+    $ postavi_sat(cvor_id)
+    if _s["amb"]:
+        $ renpy.music.play("audio/amb_%s.wav" % _s["amb"], channel="ambijent", fadein=1.0, if_changed=True)
+    else:
+        $ renpy.music.stop(channel="ambijent", fadeout=2.0)
+    call ritam(_s["ritam"])
+    return
+
+## Ritam u pozadini: tiho na početku, sve glasnije. Kad je razum izgubljen,
+## pušta se verzija koja se ponekad prekine na pola.
+label ritam(jacina):
+    if jacina <= 0 and not razum_izgubljen():
+        $ renpy.music.set_volume(0.0, delay=2.0, channel="ritam")
+        return
+    $ _fajl = "audio/ritam_kvar.wav" if razum_izgubljen() else "audio/ritam.wav"
+    $ renpy.music.play(_fajl, channel="ritam", fadein=1.0, if_changed=True)
+    $ renpy.music.set_volume(max(jacina, 0.35), delay=1.5, channel="ritam")
+    return
+
+## Odluka: prikazuje opcije iz grafa, primenjuje posledice, čuva igru.
+## Vraća slovo opcije u _return, a sledeći čvor u promenljivoj sledeci.
+label odluka(cvor_id):
+    window hide
+    $ _izbor = renpy.call_screen("odluka", cvor_id=cvor_id, pitanje=PITANJA.get(cvor_id, ""), opcije=opcije_za(cvor_id))
+    $ _opcija = motor.nadji_opciju(GRAF, cvor_id, _izbor)
+    $ sledeci = motor.primeni(_opcija, st)
+    $ ulaz = cvor_id + _izbor
+    $ renpy.force_autosave(take_screenshot=False, block=True)
+    return _izbor
+
+################################################################################
+## Ekrani
+################################################################################
+
+style odjek_naracija is default:
+    color "#e3e1d8"
+    size 34
+    outlines [(2, "#000000a0", 0, 0)]
+
+style odjek_mono is default:
+    font "fonts/DejaVuSansMono.ttf"
+    color "#d8d6cc"
+    outlines [(2, "#000000c0", 0, 0)]
+
+## HUD: predmeti i saveznici gore levo, sat gore desno.
+screen hud():
+    zorder 50
+    vbox:
+        xpos 34 ypos 26
+        spacing 4
+        for p in predmeti_hud():
+            text p style "odjek_mono" size 26 color "#e0c77a"
+        for s in saveznici_hud():
+            text "+ " + s style "odjek_mono" size 22 color "#a9b8a8"
+    if sat:
+        text sat style "odjek_mono" size 40 xalign 1.0 xoffset -40 ypos 22
+
+## Odluka u PS2 stilu: lista iznad okvira, trouglasti kursor, zatamnjene opcije.
+screen odluka(cvor_id, pitanje, opcije):
+    modal True
+    zorder 60
+
+    $ _prvi = [o["key"] for o in opcije if o["ok"]]
+
+    frame:
+        style "odjek_okvir"
+        xalign 0.5 yalign 0.97
+        xsize 1600 ysize 230
+        text pitanje style "odjek_naracija" xpos 40 ypos 30 size 36
+
+    vbox:
+        xpos 200 yalign 1.0 yoffset -300
+        spacing 10
+        for o in opcije:
+            if o["ok"]:
+                button:
+                    style "odjek_opcija"
+                    action [Play("sound", "audio/klik.wav"), Return(o["key"])]
+                    default_focus (o["key"] == _prvi[0])
+                    hbox:
+                        spacing 14
+                        text "▶" style "odjek_kursor"
+                        text o["label"] style "odjek_opcija_tekst"
+            else:
+                frame:
+                    style "odjek_opcija"
+                    hbox:
+                        spacing 14
+                        text "▶" style "odjek_kursor" color "#00000000"
+                        vbox:
+                            text o["label"] style "odjek_opcija_tekst" color "#6b6b66"
+                            text o["razlog"] style "odjek_razlog"
+
+    ## Portret izabranog lika uz odluku.
+    add portret(igrac, "strah" if razum_izgubljen() else izraz) at portret_mali xalign 1.0 xoffset -170 yalign 1.0 yoffset -245
+
+style odjek_okvir is default:
+    background Frame("gui/odjek/okvir.png", 8, 8)
+
+style odjek_opcija is default:
+    background Frame("gui/odjek/okvir_hover.png", 8, 8)
+    hover_background Frame("gui/odjek/okvir.png", 8, 8)
+    padding (22, 10, 30, 10)
+    xminimum 900
+
+style odjek_kursor is odjek_mono:
+    size 30
+    color "#00000000"
+    hover_color "#e0c77a"
+    yalign 0.5
+
+style odjek_opcija_tekst is default:
+    size 34
+    color "#c9c7bd"
+    hover_color "#ffffff"
+
+style odjek_razlog is default:
+    size 22
+    italic True
+    color "#8e8a7c"
+
+## Izbor lika: pet portreta, opis pri prelasku mišem.
+screen izbor_lika():
+    modal True
+    default opis = ""
+    add Solid("#000")
+    text "Ko si ti?" style "odjek_mono" size 46 xalign 0.5 ypos 120
+    hbox:
+        xalign 0.5 yalign 0.48
+        spacing 40
+        for k, ime, rod, o in LIKOVI:
+            button:
+                action [Play("sound", "audio/klik.wav"), Return(k)]
+                hovered SetScreenVariable("opis", o)
+                unhovered SetScreenVariable("opis", "")
+                background Frame("gui/odjek/okvir_hover.png", 8, 8)
+                hover_background Frame("gui/odjek/okvir.png", 8, 8)
+                padding (12, 12)
+                vbox:
+                    spacing 12
+                    add portret(k) fit "contain" xysize (300, 300)
+                    text ime style "odjek_mono" size 32 xalign 0.5
+    text opis style "odjek_naracija" xalign 0.5 ypos 860 xmaximum 1500 text_align 0.5
+
+## PS2 sloj preko celog ekrana (može da se isključi u podešavanjima).
+screen ps2_efekti():
+    zorder 200
+    if persistent.efekat_zrno:
+        add "zrno"
+    if persistent.efekat_linije:
+        add "gui/odjek/linije.png"
+    if persistent.efekat_vinjeta:
+        add "gui/odjek/vinjeta.png"
+
+init python:
+    config.always_shown_screens.append("ps2_efekti")
+
+## Kartica sa datumom na kraju: 5. novembar 1991. i ime kraja.
+label kartica_datuma(ime_kraja, zvuk):
+    $ persistent.krajevi.add(ime_kraja)
+    hide screen hud
+    $ renpy.music.stop(channel="ambijent", fadeout=2.0)
+    $ renpy.music.stop(channel="ritam", fadeout=2.0)
+    scene black with fade_spor
+    $ renpy.pause(1.5, hard=True)
+    show expression Text("5. novembar 1991.", style="odjek_mono", size=44) as datum at pojava(0.45, 3.0)
+    $ renpy.pause(3.0, hard=True)
+    show expression Text(ime_kraja, style="odjek_mono", size=72, color="#e6e2d2") as naslov_kraja at pojava(0.56, 3.0)
+    play sound zvuk
+    $ renpy.pause(9.0)
+    hide datum
+    hide naslov_kraja
+    with Dissolve(2.0)
+    $ renpy.pause(1.0, hard=True)
+    return

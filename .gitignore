@@ -1,0 +1,56 @@
+# ODJEK - Ren'Py .gitignore
+
+# Folderi koje Ren'Py sam menja (keš i sačuvane igre)
+/game/saves/
+/game/cache/
+
+# Kompajlirani skript fajlovi (Ren'Py ih pravi sam iz .rpy)
+*.rpyc
+*.rpymc
+*.rpyb
+
+# Python keš
+__pycache__/
+*.pyc
+
+# Fajlovi koje Ren'Py generiše
+*.bak
+*.new
+*.old
+
+# Logovi i izveštaji o greškama
+/errors.txt
+/files.txt
+/image_cache.txt
+/log.txt
+/lint.txt
+/save_dump.txt
+/traceback.txt
+
+# Fajlovi koje pravi launcher
+/dialogue.tab
+/dialogue.txt
+/strings.json
+
+# Napravljene distribucije (Build Distributions)
+/dist/
+*-dists/
+*-dist/
+*.zip
+*.tar.bz2
+*.apk
+*.aab
+
+# Ključevi i tajne (nikad u repozitorijum)
+/*.keystore
+*.keystore
+.env
+.env.*
+*.pem
+figma_token*
+
+# Sistemski fajlovi
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
