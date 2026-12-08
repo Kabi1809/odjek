@@ -60,9 +60,9 @@ label scena_0:
     kolega "Ej, pa ti si. Mislio sam da ćeš i ovo da propustiš."
     kolega "Čuješ li ti da automat opet ne radi? Treba ga udariti sa leve strane. Tako je Domar rekao."
     "Kolega udara automat dlanom. Čaša pada, i kafa je prelila do pola."
-    kolega "Vidi, čak i radi kad ga se ne bojiš. Ma, Domar čak kaže da zgrada ume da šumi kad zahladi. Cevi, veli. Ja mu ne verujem, ali ga ni ne pitam dalje."
+    kolega "Vidi, čak i radi kad ga se ne bojiš. Ma, Domar inače kaže da zgrada ume da šumi kad zahladi. Cevi, kaže. Ja mu ne verujem, ali ga ni ne pitam dalje."
     kolega "Hajdemo, Profesor ne voli kad neko uđe posle njega. A danas nešto nije kao obično. Gleda kroz nas kad nas pozdravlja."
-    "Prošli ste pored plakata. Na slici prve generacije dvanaest lica gleda u isti crni objektiv. Jedno lice je okrenuto malo u stranu, kao da ga je nešto pozvalo."
+    "Prolazite pored plakata. Na slici prve generacije dvanaest lica gleda u isti crni objektiv. Jedno lice je okrenuto malo u stranu, kao da ga je nešto pozvalo."
     "Ulazite zajedno u amfiteatar."
     jump D1
 
@@ -82,7 +82,7 @@ label D1:
     "Profesor prestaje da govori. Gleda pravo u tebe, samo na trenutak, a onda nastavlja kao da je pogled bio deo rečenice."
     call odluka("D1")
     if _return == "A":
-        "Spuštaš olovku. Podižeš torbu tiho, kao da ti je neko rekao da ne smeš da budeš primećen. Profesor ne zaustavlja predavanje."
+        "Spuštaš olovku. Podižeš torbu tiho, kao da ti je neko rekao da te niko ne sme primetiti. Profesor ne zaustavlja predavanje."
         "Dok prolaziš pored katedre, čuješ ga kako kaže, tako tiho da samo ti možeš da ga čuješ:"
         profesor "Pa evo ga."
     else:
@@ -135,12 +135,12 @@ label P1:
     call odluka("P1")
     if _return == "A":
         "Službenica prestaje da lupka. Gleda u prste, pa u tebe."
-        sluzbenica "Iskreno. Od kad radim ovde, niko mi nije rekao ‘iskreno’ a da je mislio na istinu."
+        sluzbenica "Iskreno. Otkad radim ovde, niko mi nije rekao ‚iskreno‘, a da je mislio na istinu."
         "Tišina."
-        sluzbenica "Pre dvadeset godina, kad sam došla, jedna devojka je imala oči kao tvoje. Posle nje nije došla na predavanja. Ne pitam te ništa."
+        sluzbenica "Pre dvadeset godina, kad sam došla, jedna devojka je imala oči kao tvoje. Posle toga više nije dolazila na predavanja. Ne pitam te ništa."
         sluzbenica "Evo ti ključ od arhive, soba dvadeset jedan. I nemoj da kažeš Profesoru ništa o ovom razgovoru."
     elif _return == "B":
-        "Čekajš da se okrene prema radiju. Fioka ne škripi. Ključ je hladan i težak."
+        "Čekaš da se okrene prema radiju. Fioka ne škripi. Ključ je hladan i težak."
         $ izraz = "strah"
         "Kad podigneš pogled, ona te gleda kroz staklo. Ne kaže ništa. Podiže slušalicu telefona."
     else:
@@ -150,7 +150,7 @@ label P1:
 
 label P2:
     call udji("P2")
-    sluzbenica "Svaki zapis je razmaknut pet godina. Ona poslednja pre ove godine je ona koja ti treba. Ja ne znam šta je u njima. Nisam nikad pitala."
+    sluzbenica "Svaki zapis je razmaknut pet godina. Poslednja pre ove godine je ona koja ti treba. Ja ne znam šta je u njima. Nisam nikad pitala."
     "Kvaka na ormaru je hladna. Fioka sa godinom 1986 je poslednja pre 1991."
     call odluka("P2")
     if _return == "A":
@@ -174,7 +174,7 @@ label P3:
     if _odakle == "P1B":
         "Ispred sobe dvadeset jedan zaključavaš vrata za sobom. U fioci sa godinom 1986 leži sveska. Tek što je otvaraš, čuješ ključ u bravi."
     else:
-        "Profesor te vodi do arhive tihim korakom, kao da te prati kući. Otključava vrata ključem iz njegove fioke."
+        "Profesor te vodi do arhive tihim korakom, kao da te prati kući. Otključava vrata ključem iz svoje fioke."
         scene expression pozadina("cg arhiva_nocu") with dissolve
         profesor "Evo. Ono što ste tražili je ovde. Samo me sačekajte, hoću da vam pokažem."
     scene expression pozadina("cg arhiva_nocu") with dissolve
@@ -183,7 +183,7 @@ label P3:
     call odluka("P3")
     if _return == "A":
         scene expression pozadina("bg arhiva_nocu") with dissolve
-        "Povlačiš se iza police. Profesor ne traži te. Otvara fioku 1986 kao da je njegova, čita naglas:"
+        "Povlačiš se iza police. Profesor te ne traži. Otvara fioku 1986 kao da je njegova, čita naglas:"
         profesor "Dvanaest. Ove godine opet dvanaest, ali jedna stolica prazna."
         "Vraća svesku, tapka je dva puta, kao da je smiruje."
         profesor "Večeras ćemo je popuniti."
@@ -191,7 +191,7 @@ label P3:
     elif _return == "B":
         "Izlaziš iza police. Profesor se ne iznenađuje."
         profesor "Rado vidim da ste hrabri. To će nam trebati."
-        "Ništa više ne treba da se kaže. Sve što sledi, već je prihvaćeno."
+        "Ništa više ne treba da se kaže. Sve što sledi već je prihvaćeno."
     else:
         "Ne trčiš, nego hodaš brzo, kao čovek koji neće da bude primećen. Iza tebe Profesor ne zove. Čuješ samo kako zatvara fioku i kako sveska pada nazad na svoje mesto."
     jump expression sledeci
@@ -200,14 +200,14 @@ label P4:
     call udji("P4")
     if razum_izgubljen():
         call ritam(0.5)
-    profesor "Udite, kolega. Vrata ne škripe, ja sam ih podmazao. Ljudi ne vole da uđu negde gde vrata škripe."
-    profesor "Sedite. Kafa? Nema veze, doneo bih. Ovde, na ovom fakultetu, svako ko čuje nešto tačno na dan osnivanja, dođe kod mene. Nije vas mnogo. U proseku jedan na pet godina."
+    profesor "Uđite, kolega. Vrata ne škripe, ja sam ih podmazao. Ljudi ne vole da uđu negde gde vrata škripe."
+    profesor "Sedite. Kafu? Mogu da donesem. Ovde, na ovom fakultetu, svako ko čuje nešto baš na dan osnivanja dođe kod mene. Nije vas mnogo. U proseku jedan na pet godina."
     profesor "Mi to zovemo probni sluh. Niste bolesni. Ne umišljate. Samo ste jedan od retkih koji čuju ono što zgrada već dvadeset godina govori."
-    profesor "Kvorum je skup ljudi koji pazi da zgrada ostane tiha. Ne traži se mnogo. Jedan glas. Jedna večer."
-    "Govori mirno i tiho, kao čovek koji čita dobru knjigu na glas. Na stolu ispred njega leži otvoren imenik, a pored njega dvanaest sivih olovaka u čaši, jedna manje nego što bi trebalo."
+    profesor "Kvorum je skup ljudi koji pazi da zgrada ostane tiha. Ne traži se mnogo. Jedan glas. Jedno veče."
+    "Govori mirno i tiho, kao čovek koji čita dobru knjigu naglas. Na stolu ispred njega leži otvoren imenik, a pored njega dvanaest sivih olovaka u čaši, jedna manje nego što bi trebalo."
     call odluka("P4")
     if _return == "A":
-        profesor "Dobro. To je mudro. Službenica će vam dati ključ. Stići ćeš na vreme."
+        profesor "Dobro. To je mudro. Službenica će vam dati ključ. Stići ćete na vreme."
         "Ne postavlja pitanje „na šta zapravo pristajem“, a ni ti."
     elif _return == "B":
         "Profesor ne insistira. Pruža ti list papira."
@@ -216,8 +216,8 @@ label P4:
     else:
         "Profesor izlazi. U gornjoj fioci pronalaziš ključ od arhive i fotografiju prve generacije. Dvanaest lica, u prvom redu jedno prazno mesto."
         $ izraz = "strah"
-        "Čuješ korake. Kafa nije toliko duga. Profesor ulazi, ne pita ništa."
-        profesor "Viđam da ste već našli ono što ste tražili. Hajdemo, pokazaću vam ostalo."
+        "Čuješ korake. Kafa nije trajala dugo. Profesor ulazi, ne pita ništa."
+        profesor "Vidim da ste već našli ono što ste tražili. Hajdemo, pokazaću vam ostalo."
     jump expression sledeci
 
 label P5:
@@ -234,7 +234,7 @@ label P5:
     profesor "Rado vidim da ste došli."
     profesor "Ne brinite. Niko neće ništa da vam učini. Samo ćete da sedite i da odgovorite kad vas pitaju."
     if st["uzbuna"]:
-        "Svi se okreću istovremeno. Znaju da si ovde. Znaju od podne."
+        "Svi se okreću istovremeno. Znaju da si ovde. Znaju od podneva."
     call odluka("P5")
     jump expression sledeci
 
@@ -251,7 +251,7 @@ label K1:
     call odluka("K1")
     if _return == "A":
         "Prsti idu sami. Duže dugme, dva puta kraće, pa opet duže. Terminal škljocne kao da se nešto pomerilo iza zida."
-        "Na ekranu zeleno: DOBRODOŠAO. ZAPIS 04.11.1971–04.11.1991. UČITAVANJE."
+        "Na ekranu zeleno: DOBRODOŠLI. ZAPIS 04.11.1971–04.11.1991. UČITAVANJE."
     elif _return == "B":
         $ izraz = "strah"
         "Kucaš brzo, bez misli. Svaki pogrešan pokušaj vraća se kao zvuk iz zida, malo kasnije i malo glasnije."
@@ -260,7 +260,7 @@ label K1:
         "Asistent odlaže skriptu. Dugo ne govori."
         asistent "Ako me pitaš kako da otvoriš četvrti, ne otvaraš ga. On otvori tebe."
         "Pa onda tiho:"
-        asistent "Čujem ga i ja. Od treće godine doktorata. Ne govorim nikome, jer bi me poslali kod lekara. Dođi, pokazaću ti nešto."
+        asistent "Čujem ga i ja. Od treće godine doktorata. Ne govorim nikome, jer bi me poslali lekaru. Dođi, pokazaću ti nešto."
     jump expression sledeci
 
 label K2:
@@ -289,21 +289,21 @@ label K3:
     if _return == "A":
         "Pričaš mu o amfiteatru, o ritmu, o hodniku. Asistent ne prekida."
         asistent "Da. Čuješ ga. Sedi."
-        "Nalije čaj iz termosa u čašu i pruža ti je."
+        "Naliva čaj iz termosa u čašu i pruža ti je."
         asistent "Nije otrovan. Znam da tako izgleda."
     elif _return == "B":
         asistent "Projekat. U ponedeljak popodne. Dobro."
         "Ne veruje ti. Ali ne zove nikoga. Samo prošapuće dok izlaziš:"
         asistent "Pazi gde staješ."
     else:
-        "Izlaziš pre nego što završi rečenicu. Hodnik je prazan, ali ritam je još uvek iza tebe, kao korak koji te prati i ne žuri."
+        "Izlaziš pre nego što završi rečenicu. Hodnik je prazan, ali ritam je i dalje iza tebe, kao korak koji te prati i ne žuri."
     jump expression sledeci
 
 label K4:
     call udji("K4")
     asistent "Zvuk ne dolazi iz zgrade, kolega. Zgrada je samo ozvučna kutija. Pravi izvor je u šumi, preko bulevara. Mali betonski objekat, stari predajnik iz vremena kad se gradio fakultet."
     asistent "Šaljem im ‚dobro veče‘ svakog petka u pola jedanaest. Ne odgovaraju. Samo ritam."
-    asistent "Imam disketu sa planom prilaza. I jednu traku sa prvim snimkom. Ne mogu oboje da ti dam, a da ne ostavim sebe bez ničega."
+    asistent "Imam disketu sa planom prilaza. I jednu traku sa prvim snimkom. Ne mogu oba da ti dam, a da sebi ne ostavim ništa."
     call odluka("K4")
     if _return == "A":
         "Asistent uzima kaput i bateriju za lampu."
@@ -345,8 +345,8 @@ label T1:
     "Ne pita šta hoćeš. Gleda te kao čovek koji je već odgovorio u sebi."
     call odluka("T1")
     if _return == "A":
-        "Domar dugo ne govori. Zatim se nasmeje, suvo, kao čovek koji se nasmejao pre nego što je smeo da zaplake."
-        domar "Dvadeset godina ja to čujem i ne smem nikome da kažm. Nosim ključeve i ćutim. Idi dole. Ne diraj ono što svetli."
+        "Domar dugo ne govori. Zatim se nasmeje, suvo, kao čovek koji se nasmejao pre nego što je smeo da zaplače."
+        domar "Dvadeset godina ja to čujem i ne smem nikome da kažem. Nosim ključeve i ćutim. Idi dole. Ne diraj ono što svetli."
         "Otključava vrata."
         domar "Idem s tobom do raskrsnice. Dalje ne."
     elif _return == "B":
@@ -359,7 +359,7 @@ label T1:
 
 label T2:
     call udji("T2")
-    "Odozgo se čuje promet. Auta voze ljudi koji idu kući s posla. Ti stojiš ispod njih, ispod asfalta, ispod pogleda."
+    "Odozgo se čuje promet. Automobile voze ljudi koji se vraćaju kući s posla. Ti stojiš ispod njih, ispod asfalta, ispod pogleda."
     domar "Levo je arhivski hodnik. Stari papiri, kopije onoga što je gore. Pravo su čuvari. Ne volim ih, ali neće te dirati. Desno je kanal. Kanal vodi do šume, suvlji je kad ga znaš."
     domar "Ja ostajem ovde. Ako nešto pođe naopako, vikni."
     call odluka("T2")
@@ -379,7 +379,7 @@ label T2:
 label T3:
     call udji("T3")
     if st["domar"]:
-        "Domar je ostao na raskrsnici, ali se još čuje kako te prati pogledom."
+        "Domar je ostao na raskrsnici, ali i dalje osećaš kako te prati pogledom."
     if st["uzbuna"]:
         $ izraz = "strah"
         "Pad u hodnik traje kratko. Lutke se nisu pomerile. Ali sve tri gledaju u tebe."
@@ -390,13 +390,13 @@ label T3:
     "Samo jedan od njih kaže istinu. Ostala dvojica lažu."
     call odluka("T3")
     if _return == "A":
-        "Vrata se otvaraju bez zvuka. Čuvar 1 pomera glavu za jedan prst, kao klimanje. Na njegovom džpu vidiš ključ. Uzimaš ga."
+        "Vrata se otvaraju bez zvuka. Čuvar 1 pomera glavu za jedan prst, kao klimanje. Na njegovom džepu vidiš ključ. Uzimaš ga."
         "Platneno lice ostaje bez izraza. Ali kad prolaziš, sve tri lutke okreću glave ka tebi, u isto vreme."
     else:
         $ izraz = "strah"
         scene black with Dissolve(0.8)
         "Vrata ne vode nigde. Hodnik se zatvara iza tebe, i za trenutak stojiš u potpunom mraku."
-        "Tada čuješ sopstveno ime, izgovoreno tri puta, tri različita glasa."
+        "Tada čuješ sopstveno ime, izgovoreno tri puta, u tri različita glasa."
         "U podu se otvara pukotina, i izlaziš kroz kanal, mokrih nogu i bez daha."
     jump expression sledeci
 
@@ -411,10 +411,10 @@ label T4:
         kolega "Kako sam te našao... ne pitaj. Pratio sam te. Znao sam da nećeš da kažeš."
     call odluka("T4")
     if _return == "A":
-        "Svetlo se sklanja kad mu se približiš, a onda opet zastane i čeka. Posle desetak minuta prestaje da trepće. Stojiš ispred brvnare, a svetlo je ugasnulo."
+        "Svetlo se sklanja kad mu se približiš, a onda opet zastane i čeka. Posle desetak minuta prestaje da trepće. Stojiš ispred brvnare, a svetlo se ugasilo."
     elif _return == "B":
         kolega "Tu sam. Ne mogu da obećam da ću ostati. Ali tu sam."
-        "Hodi blizu tebe, rame uz rame, i često proveri da li si još tu."
+        "Hoda pored tebe, rame uz rame, i stalno proverava da li si još tu."
     else:
         "Sediš na peščanom nasipu pored staze i čekaš. Ritam se polako smiruje. Svetlo se više ne pojavljuje."
         "Posle sat vremena jedino je sigurno da ti nešto nije uspelo. A čekaš i dalje."
@@ -423,9 +423,9 @@ label T4:
 label T5:
     call udji("T5")
     $ izraz = "strah"
-    "Vatra je mala, i toplo je samo u krugu. Izvan njega, hladno je kao da je prešlo u februar."
+    "Vatra je mala, i toplo je samo u krugu. Izvan njega, hladno je kao da je već februar."
     if st["zapisnik"]:
-        "Zapisnik ti je u džpu. Pisan je za ovu večer."
+        "Zapisnik ti je u džepu. Pisan je za ovo veče."
     if st["kljuc"]:
         "Ključ je teži nego što je bio."
     if st["kolega"]:
@@ -557,7 +557,7 @@ label END_ISTINA:
     scene expression "cg kraj_istina" with fade_spor
     $ sat = "09:00"
     $ izraz = "neutral"
-    "U utorak ujutru dekan zove [IME] u kancelariju. Ispituje, beleži, pita još jednom. U sredu Profesor odlazi u penziju. Fakultet menja ključeve na svim vratima podruma."
+    "U utorak ujutru [IME] dobija poziv od dekana. Dekan ispituje, beleži, pita još jednom. U sredu Profesor odlazi u penziju. Fakultet menja ključeve na svim vratima podruma."
     if st["kolega"]:
         "Kolega čeka ispred zgrade sa dva papirna čaja."
         kolega "Dvadeset godina, a niko nije pitao. Mi smo pitali."

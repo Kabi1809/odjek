@@ -36,7 +36,7 @@
     },
     {
      "key": "B",
-     "label": "Glasno upitaj: Da li iko ovo čuje?",
+     "label": "Glasno pitaj: Da li iko ovo čuje?",
      "next": "D2",
      "set": {
       "kolega": true
@@ -310,7 +310,7 @@
    "options": [
     {
      "key": "A",
-     "label": "Idite zajedno do predajnika",
+     "label": "Idi zajedno sa Asistentom do predajnika",
      "next": "K5",
      "set": {
       "asistent": true
