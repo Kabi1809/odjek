@@ -215,7 +215,7 @@ init python:
 define config.rollback_enabled = False
 
 ## Glavni meni: tihi ritam.
-define config.main_menu_music = "audio/ritam_meni.wav"
+define config.main_menu_music = "audio/ritam_meni.ogg"
 
 init 1 python:
     layout.ARE_YOU_SURE = "Da li stvarno?"

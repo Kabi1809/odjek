@@ -336,7 +336,7 @@ style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
     hover_foreground Text("▶", font="fonts/DejaVuSansMono.ttf", size=28, color="#e0c77a", xoffset=-42, yalign=0.5)
-    activate_sound "audio/klik.wav"
+    activate_sound "audio/klik.ogg"
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")

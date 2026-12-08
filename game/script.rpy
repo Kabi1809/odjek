@@ -9,7 +9,7 @@
 label splashscreen:
     scene black
     $ renpy.pause(3.0)
-    $ renpy.music.play("audio/ritam.wav", channel="ritam")
+    $ renpy.music.play("audio/ritam.ogg", channel="ritam")
     $ renpy.music.set_volume(0.25, channel="ritam")
     show expression Text("4. novembar 1991.", style="odjek_mono", size=40) as red1 at pojava(0.40, 2.0)
     pause 2.0
@@ -42,6 +42,7 @@ label start:
     scene black with Dissolve(0.5)
     $ igrac = renpy.call_screen("izbor_lika")
     $ IME = [ime for k, ime, r, o in LIKOVI if k == igrac][0]
+    $ BIO = "bila" if [r for k, ime, r, o in LIKOVI if k == igrac][0] == "z" else "bio"
     show expression Text(IME + ". Četvrta godina. Ponedeljak ujutru.", style="odjek_naracija", size=40) as potvrda at pojava(0.5, 1.5)
     pause 3.0
     hide potvrda with Dissolve(1.0)
@@ -448,7 +449,7 @@ label T5:
 
 label END_ODJEK:
     $ renpy.music.stop(channel="ambijent", fadeout=2.0)
-    $ renpy.music.play("audio/ritam.wav", channel="ritam", if_changed=True)
+    $ renpy.music.play("audio/ritam.ogg", channel="ritam", if_changed=True)
     $ renpy.music.set_volume(1.0, delay=2.0, channel="ritam")
     scene expression mesto() at mutno with fade_spor
     $ izraz = "strah"
@@ -471,7 +472,7 @@ label END_ODJEK:
         "Kolega prolazi pored klupe, zastaje i kaže: „Ej.“ Odgovora nema. Kolega ostaje još trenutak, pa odlazi dalje, sporo, kao da ga neko vuče za rukav."
     "U podne, sat u hodniku staje. Niko ne primećuje."
     call licna_scena("ODJEK")
-    call kartica_datuma("ODJEK", "audio/kraj_odjek.wav")
+    call kartica_datuma("ODJEK", "audio/kraj_odjek.ogg")
     return
 
 label END_KVORUM:
@@ -496,13 +497,13 @@ label END_KVORUM:
     scene expression "cg amfiteatar" with fade_spor
     $ sat = "09:00"
     $ izraz = "neutral"
-    $ renpy.music.play("audio/amb_amfiteatar.wav", channel="ambijent", fadein=2.0)
+    $ renpy.music.play("audio/amb_amfiteatar.ogg", channel="ambijent", fadein=2.0)
     "Ujutru je fakultet isti kao uvek. Predavanje, kafa iz automata, skripte. [IME] sedi u zadnjem redu i ne čuje ništa. Ništa više."
     if st["kolega"]:
-        "Kolega pita: „Gde te nije bilo sinoć? Tražio sam te.“ [IME] odgovara: „Bilo je ljudi.“ Kolega klima glavom i ne pita dalje, jer vidi da je to dovoljno."
+        "Kolega pita: „Gde si [BIO] sinoć? Tražio sam te.“ [IME] odgovara: „Bilo je ljudi.“ Kolega klima glavom i ne pita dalje, jer vidi da je to dovoljno."
     "Pet godina kasnije, na predavanju, jedan student podiže glavu."
     call licna_scena("KVORUM")
-    call kartica_datuma("KVORUM", "audio/kraj_kvorum.wav")
+    call kartica_datuma("KVORUM", "audio/kraj_kvorum.ogg")
     return
 
 label END_EHO:
@@ -531,7 +532,7 @@ label END_EHO:
     if st["kolega"]:
         "Kolega ne pita ništa. Samo donosi dva čaja."
     call licna_scena("EHO")
-    call kartica_datuma("EHO", "audio/kraj_eho.wav")
+    call kartica_datuma("EHO", "audio/kraj_eho.ogg")
     return
 
 label END_ISTINA:
@@ -563,11 +564,11 @@ label END_ISTINA:
         kolega "Dvadeset godina, a niko nije pitao. Mi smo pitali."
     "U petak, [IME] otvara Zapisnik, da ga vrati u arhivu. Dvanaesti red više nije prazan. Piše: [IME]."
     call licna_scena("ISTINA")
-    call kartica_datuma("ISTINA", "audio/kraj_istina.wav")
+    call kartica_datuma("ISTINA", "audio/kraj_istina.ogg")
     return
 
 label END_TISINA:
-    $ renpy.music.play("audio/amb_ulica.wav", channel="ambijent", fadein=2.0)
+    $ renpy.music.play("audio/amb_ulica.ogg", channel="ambijent", fadein=2.0)
     $ renpy.music.set_volume(0.15, delay=3.0, channel="ritam")
     scene expression "bg fon_noc" with fade_spor
     if ulaz in ("P3C", "K3C"):
@@ -586,7 +587,7 @@ label END_TISINA:
         "Kolega pita: „Šta je bilo sinoć?“ [IME] odgovara: „Ništa.“ Kolega klima glavom kao neko ko je poslednji put ponudio nešto."
     "Svake noći u isto vreme, na prozoru, dugo, kratko, kratko, dugo. [IME] ne odgovara. To je sve što se traži: da ne odgovaraš."
     call licna_scena("TIŠINA")
-    call kartica_datuma("TIŠINA", "audio/kraj_tisina.wav")
+    call kartica_datuma("TIŠINA", "audio/kraj_tisina.ogg")
     return
 
 ## Mesto za ličnu scenu svakog od petoro likova (još nije napisana).

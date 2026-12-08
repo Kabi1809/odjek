@@ -121,6 +121,7 @@ init -10 python:
 
 ## Stanje igre (kopija initialState iz game-graph.json).
 default st = {}
+default BIO = "bio"
 default IME = ""
 default igrac = "marija"
 default izraz = "neutral"
@@ -198,7 +199,7 @@ label udji(cvor_id):
     scene expression pozadina(_s["bg"]) with fade_crno
     $ postavi_sat(cvor_id)
     if _s["amb"]:
-        $ renpy.music.play("audio/amb_%s.wav" % _s["amb"], channel="ambijent", fadein=1.0, if_changed=True)
+        $ renpy.music.play("audio/amb_%s.ogg" % _s["amb"], channel="ambijent", fadein=1.0, if_changed=True)
     else:
         $ renpy.music.stop(channel="ambijent", fadeout=2.0)
     call ritam(_s["ritam"])
@@ -210,7 +211,7 @@ label ritam(jacina):
     if jacina <= 0 and not razum_izgubljen():
         $ renpy.music.set_volume(0.0, delay=2.0, channel="ritam")
         return
-    $ _fajl = "audio/ritam_kvar.wav" if razum_izgubljen() else "audio/ritam.wav"
+    $ _fajl = "audio/ritam_kvar.ogg" if razum_izgubljen() else "audio/ritam.ogg"
     $ renpy.music.play(_fajl, channel="ritam", fadein=1.0, if_changed=True)
     $ renpy.music.set_volume(max(jacina, 0.35), delay=1.5, channel="ritam")
     return
@@ -273,7 +274,7 @@ screen odluka(cvor_id, pitanje, opcije):
             if o["ok"]:
                 button:
                     style "odjek_opcija"
-                    action [Play("sound", "audio/klik.wav"), Return(o["key"])]
+                    action [Play("sound", "audio/klik.ogg"), Return(o["key"])]
                     default_focus (o["key"] == _prvi[0])
                     hbox:
                         spacing 14
@@ -328,7 +329,7 @@ screen izbor_lika():
         spacing 40
         for k, ime, rod, o in LIKOVI:
             button:
-                action [Play("sound", "audio/klik.wav"), Return(k)]
+                action [Play("sound", "audio/klik.ogg"), Return(k)]
                 hovered SetScreenVariable("opis", o)
                 unhovered SetScreenVariable("opis", "")
                 background Frame("gui/odjek/okvir_hover.png", 8, 8)

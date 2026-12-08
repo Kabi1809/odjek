@@ -13,10 +13,11 @@ Gde je šta
 - game/python-packages/odjek_motor.py   evaluator uslova, uzbuna, razum, zaključavanje grana
 - game/odjek_osnova.rpy      scene->slike/sat/zvuk, HUD, ekran odluke, izbor lika, PS2 efekti, kartica kraja
 - game/screens.rpy, gui.rpy, options.rpy   meni i izgled (prevedeno na srpski)
-- game/audio/                generisani ritam, ambijent i završni zvukovi (.wav)
+- game/audio/                generisani ritam, ambijent i završni zvukovi (.ogg, vidi CREDITS.txt)
 - game/gui/odjek/            zrno, vinjeta, scanlines, okviri teksta
 - tests/test_putanje.py      provera 15 putanja i pravila: python tests/test_putanje.py
-- alati/generisi_zvuk_i_efekte.py   ponovo pravi zvuk i efekte (treba numpy i Pillow)
+- alati/generisi_zvuk.py   ponovo pravi sve zvukove kao OGG (treba numpy i ffmpeg)
+- alati/generisi_efekte.py   ponovo pravi PS2 efekte (treba numpy i Pillow)
 
 Promena teksta: menjaš rečenicu u script.rpy. Promena logike (uslovi, gde opcija vodi):
 menjaš game/data/game-graph.json, pa pokreneš test.
