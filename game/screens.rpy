@@ -362,6 +362,10 @@ screen main_menu():
     ## Logo igre iznad opcija.
     add "gui/odjek/logo.png" xpos 0 ypos 30
 
+    ## Posle prvog kraja igra te pamti: na plakatu tiho piše da je krug pun.
+    if persistent.krajevi:
+        text "Prisutni: 12" style "odjek_mono" size 26 color "#c9c7bd" xalign 1.0 xoffset -48 ypos 36 at meni_pamti
+
     ## The use statement includes another screen inside this one. The actual
     ## contents of the main menu are in the navigation screen.
     use navigation

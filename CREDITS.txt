@@ -2,6 +2,7 @@ ODJEK - zasluge za zvuk
 
 Svi zvukovi u game/audio (ritam, ambijenti, završni zvukovi, klik) su
 sintetizovani u kodu, skriptom alati/generisi_zvuk.py (numpy + ffmpeg).
+Zvuk pisaće mašine u odjavi (pisaca.ogg) pravi alati/generisi_pisacu.py.
 Nisu korišćeni tuđi snimci ni biblioteke zvukova, pa nema licenci trećih
 strana za zvuk.
 

@@ -27,6 +27,13 @@ label splashscreen:
     pause 5.5
     $ renpy.music.stop(channel="ritam", fadeout=2.5)
     hide naslov with Dissolve(2.0)
+    ## Ako je igra već jednom završena, zna da si se vratio.
+    if persistent.krajevi:
+        $ renpy.pause(1.0, hard=True)
+        show expression Text("Opet ti.", style="odjek_mono", size=40, color="#8e8a7c") as opet at pojava(0.5, 1.5)
+        play sound "audio/ritam_jednom.ogg"
+        $ renpy.pause(2.5)
+        hide opet with Dissolve(1.5)
     return
 
 ################################################################################
