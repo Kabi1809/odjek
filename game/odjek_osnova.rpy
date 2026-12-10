@@ -34,6 +34,29 @@ init -10 python:
             return ime
         return "%s %s krupno spreda" % (kljuc, _IZRAZI[rod]["neutral"])
 
+    ## Portreti sporednih likova (images/sporedni/<kljuc> portret.png).
+    SPOREDNI = {
+        u"Profesor": "profesor",
+        u"Službenica": "sluzbenica",
+        u"Kolega": "kolega",
+        u"Domar": "domar",
+        u"Asistent": "asistent",
+    }
+
+    def portret_govornika(who):
+        """Portret za say ekran: igrač ili sporedni lik, inače None.
+        Kad je razum izgubljen, igrač je uplašen, a sporedni likovi plavi."""
+        if who is None:
+            return None
+        if who == IME:
+            return portret(igrac, "strah" if razum_izgubljen() else izraz)
+        k = SPOREDNI.get(who)
+        if k is None or not renpy.has_image(k + " portret", exact=True):
+            return None
+        if razum_izgubljen():
+            return Transform(k + " portret", matrixcolor=SaturationMatrix(0.35) * TintMatrix("#a8c0ff"))
+        return k + " portret"
+
     ## Scene: pozadina, sat, ambijent, jačina ritma (raste kroz igru).
     SCENE = {
         "0":  dict(bg="bg hol", sat="13:40", amb="hol", ritam=0.0),
@@ -313,7 +336,7 @@ screen odluka(cvor_id, pitanje, opcije):
         style "odjek_okvir"
         xalign 0.5 yalign 0.97
         xsize 1600 ysize 230
-        text pitanje style "odjek_naracija" xpos 40 ypos 30 size 36
+        text pitanje style "odjek_naracija" xpos 40 ypos 30 size 36 xmaximum 1520
 
     vbox:
         xpos 200 yalign 1.0 yoffset -300
@@ -327,7 +350,7 @@ screen odluka(cvor_id, pitanje, opcije):
                     hbox:
                         spacing 14
                         text "▶" style "odjek_kursor"
-                        text o["label"] style "odjek_opcija_tekst"
+                        text o["label"] style "odjek_opcija_tekst" xmaximum 1100
 
     ## Portret izabranog lika uz odluku.
     add portret(igrac, "strah" if razum_izgubljen() else izraz) at portret_mali xalign 1.0 xoffset -120 yalign 1.0 yoffset -245

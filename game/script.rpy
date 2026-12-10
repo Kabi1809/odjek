@@ -405,7 +405,8 @@ label T1:
         "Domar dugo ne govori. Zatim se nasmeje, suvo, kao čovek koji se nasmejao pre nego što je smeo da zaplače."
         domar "Dvadeset godina to čujem. Od prvog dana. Tiho, kao kad neko diše iza zida. Glasno samo kad mu dođe vreme. I mene su zvali, sedamdeset prve. Rekao sam ne, i od tada nosim ključeve i ćutim."
         domar "Vidiš ovaj krstić na vratima? To je njihov znak. Dugo, kratko, kratko, dugo. Tako su glasali. Kad kuca, neko treba da odgovori. Ja dvadeset godina ne odgovaram."
-        domar "Ovaj tunel nosi kabl do brvnare Radio-kluba. Ispod brvnare je otvor u zemlji, a u podu iznad njega gvozdeni poklopac. Kroz procep prolazi kabl, pa se poklopac nikad ne zatvara do kraja. Kad bi se spustio preko kabla i zaključao, ništa ne bi izlazilo. Ključ od te brave imam ja. Dvadeset godina se nisam usudio. Idi dole. Ne diraj ono što svetli. Idem s tobom do raskrsnice. Dalje ne."
+        domar "Ovaj tunel nosi kabl do brvnare Radio-kluba. Ispod brvnare je otvor u zemlji, a u podu iznad njega gvozdeni poklopac. Kroz procep prolazi kabl, pa se poklopac nikad ne zatvara do kraja. Kad bi se spustio preko kabla i zaključao, ništa ne bi izlazilo."
+        domar "Ključ od te brave imam ja. Dvadeset godina se nisam usudio. Idi dole. Ne diraj ono što svetli. Idem s tobom do raskrsnice. Dalje ne."
     elif _return == "B":
         $ izraz = "strah"
         "Prozor je mali i prlja ti rukave. Ispod njega je tama koja miriše na vlažan kamen. Skakućeš."

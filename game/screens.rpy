@@ -112,8 +112,10 @@ screen say(who, what):
 
     ## If there's a side image, display it above the text. Do not display on the
     ## phone variant - there's no room.
-    if who is not None and who == IME:
-        add portret(igrac, izraz) at portret_mali xalign 1.0 xoffset -170 yalign 1.0 yoffset -245
+    ## Portret onoga ko govori (igrač ili sporedni lik), desno iznad okvira.
+    $ _govornik = portret_govornika(who)
+    if _govornik is not None:
+        add _govornik at portret_mali xalign 1.0 xoffset -120 yalign 1.0 yoffset -245
 
 
 ## Make the namebox available for styling through the Character object.
