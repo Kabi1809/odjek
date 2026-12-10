@@ -448,21 +448,14 @@ label kartica_datuma(ime_kraja, zvuk):
 
 
 ################################################################################
-## Odjava: Zapisnik kao krediti, pa jedna rečenica po kraju, pa glavni meni.
+## Odjava: crno, jedna rečenica po kraju, otkuca ritam, pa glavni meni.
 ## Prvi put ide celom brzinom; posle toga može da se preskače klikom.
 ################################################################################
 
 default persistent.odjava_vidjena = False
 
 init python:
-    ## Zasluge. Upiši imena kad budu poznata; ništa se ne izmišlja.
-    ZAPISNIK_PRISUTNI = [
-        u"Scenario i ideja: Kabi",
-        u"Zvuk: napravljen u kodu, bez tuđih snimaka",
-        u"Font: DejaVu Sans Mono",
-    ]
-
-    ## Poslednji red Zapisnika i rečenica posle crnog, po kraju.
+    ## Rečenica posle crnog, po kraju.
     ODJAVA_REC = {
         u"ISTINA": u"Zvuk ne pita dvaput istu osobu. Ali zna gde spavaš.",
         u"KVORUM": u"Pet godina prolazi brže nego što misliš.",
@@ -477,71 +470,12 @@ init python:
             return u"Kabl je presečen. A ti i dalje, svake noći u ponoć, čuješ kako neko diše."
         return ODJAVA_REC.get(kraj, u"")
 
-    def _bez_tagova(t):
-        import re
-        return re.sub(r"\{[^}]*\}", "", t)
-
-## Zapisnik: redovi su (tekst, veličina, boja); poslednji se kuca slovo po slovo.
-screen zapisnik(redovi, cps=None):
-    zorder 100
-    vbox:
-        xalign 0.5 yalign 0.45
-        xmaximum 1500
-        spacing 16
-        for _i, _r in enumerate(redovi):
-            text _r[0] style "odjek_mono" size _r[1] color _r[2] xalign 0.5 text_align 0.5 xmaximum 1500 slow_cps (cps if (_i == len(redovi) - 1) else None)
-
-label red_zapisnika(tekst, vel=36, boja="#d8d6cc"):
-    $ _zap.append((tekst, vel, boja))
-    show screen zapisnik(list(_zap), 26)
-    play sound "audio/pisaca.ogg" loop
-    $ renpy.pause(len(_bez_tagova(renpy.substitute(tekst))) / 26.0 + 0.15, hard=_odj_hard)
-    stop sound
-    $ renpy.pause(0.7, hard=_odj_hard)
-    return
 
 label odjava(kraj):
     $ _odj_hard = not persistent.odjava_vidjena
-    $ _zap = []
     scene black
     $ renpy.pause(2.5, hard=True)
-    $ renpy.music.play("audio/ritam.ogg", channel="ritam", fadein=3.0)
-    $ renpy.music.set_volume(0.15, delay=0.0, channel="ritam")
-
-    call red_zapisnika("RADIO-KLUB", 48, "#e0c77a")
-    call red_zapisnika("Zapisnik sa sednice, 5. novembar 1991, 00:00, Dom kluba.", 32)
-    call red_zapisnika("Prisutni:", 32)
-    $ _k = 0
-    while _k < len(ZAPISNIK_PRISUTNI):
-        call red_zapisnika(ZAPISNIK_PRISUTNI[_k], 30, "#a9b8a8")
-        $ _k += 1
-
-    if kraj == "ISTINA":
-        call red_zapisnika("Glas: niko.", 36)
-        call red_zapisnika("Sednica ne važi.", 36)
-        $ renpy.pause(1.0, hard=_odj_hard)
-        $ _zap[-1] = ("{s}Sednica ne važi.{/s}", 36, "#8e8a7c")
-        show screen zapisnik(list(_zap), None)
-        $ renpy.pause(1.2, hard=_odj_hard)
-        call red_zapisnika("Sledeća sednica: 5. novembar 1996, 00:00.", 26, "#8e8a7c")
-    elif kraj == "KVORUM":
-        call red_zapisnika("Glas: [IME].", 36)
-        call red_zapisnika("Sledeća sednica: 5. novembar 1996, 00:00.", 30)
-    elif kraj == "EHO":
-        $ renpy.music.play("audio/ritam_kvar.ogg", channel="ritam", if_changed=True)
-        call red_zapisnika("Glas: —", 36)
-        $ renpy.music.stop(channel="ritam")
-        $ renpy.pause(1.5, hard=_odj_hard)
-    elif kraj == "TIŠINA":
-        call red_zapisnika("Glas: student prve godine.", 36)
-    else:
-        call red_zapisnika("Glas: (nepoznat)", 36)
-
-    $ renpy.pause(2.5, hard=_odj_hard)
-    hide screen zapisnik with Dissolve(2.0)
-    $ renpy.music.stop(channel="ritam", fadeout=3.0)
-    $ renpy.pause(2.0, hard=True)
-
+    $ renpy.music.stop(channel="ritam")
     show expression Text(odjava_recenica(kraj), style="odjek_naracija", size=40, xmaximum=1400, text_align=0.5) as jeziva at pojava(0.5, 2.5)
     $ renpy.pause(4.5, hard=_odj_hard)
     play sound "audio/ritam_jednom.ogg"
