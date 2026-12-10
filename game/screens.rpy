@@ -247,10 +247,8 @@ screen quick_menu():
             style "quick_menu"
 
             textbutton _("Istorija") action ShowMenu('history')
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
+            textbutton _("Automatski") action Preference("auto-forward", "toggle")
             textbutton _("Sačuvaj") action ShowMenu('save')
-            textbutton _("Brzo sačuvaj") action QuickSave()
-            textbutton _("Brzo učitaj") action QuickLoad()
             textbutton _("Podešavanja") action ShowMenu('preferences')
 
 
@@ -750,17 +748,9 @@ screen preferences():
 
                 vbox:
                     style_prefix "check"
-                    label _("Preskakanje")
-                    textbutton _("Nepročitan tekst") action Preference("skip", "toggle")
-                    textbutton _("Posle odluka") action Preference("after choices", "toggle")
-                    textbutton _("Prelazi") action InvertSelected(Preference("transitions", "toggle"))
-
-                vbox:
-                    style_prefix "check"
                     label _("PS2 efekti")
                     textbutton _("Zrno") action ToggleField(persistent, "efekat_zrno")
                     textbutton _("Vinjeta") action ToggleField(persistent, "efekat_vinjeta")
-                    textbutton _("Linije") action ToggleField(persistent, "efekat_linije")
 
             null height (4 * gui.pref_spacing)
 
@@ -1029,14 +1019,6 @@ screen keyboard_help():
         text _("Otvara meni igre.")
 
     hbox:
-        label _("Ctrl")
-        text _("Preskače tekst dok se drži.")
-
-    hbox:
-        label _("Tab")
-        text _("Uključuje preskakanje.")
-
-    hbox:
         label _("Page Up")
         text _("Vraća na raniji tekst.")
 
@@ -1052,13 +1034,6 @@ screen keyboard_help():
         label "S"
         text _("Pravi snimak ekrana.")
 
-    hbox:
-        label "V"
-        text _("Uključuje {a=https://www.renpy.org/l/voicing}čitanje teksta naglas{/a}.")
-
-    hbox:
-        label "Shift+A"
-        text _("Otvara meni pristupačnosti.")
 
 
 screen mouse_help():
@@ -1534,8 +1509,7 @@ screen quick_menu():
             style_prefix "quick"
 
             textbutton _("Nazad") action Rollback()
-            textbutton _("Preskakanje") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
+            textbutton _("Automatski") action Preference("auto-forward", "toggle")
             textbutton _("Meni") action ShowMenu()
 
 

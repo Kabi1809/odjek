@@ -39,13 +39,15 @@ Mapiranje scena na slike
   D1 ................. cg amfiteatar
   D2 ................. bg hodnik
   P1 / P2 / P3 ....... cg studentska_sluzba / bg arhiva_soba_21 / bg arhiva_nocu -> cg arhiva_nocu
-  P4 / P5 ............ cg kancelarija_profesora / bg amfiteatar_ponoc -> cg amfiteatar_ponoc
+  P4 / P5 ............ cg kancelarija_profesora / bg brvnara -> cg brvnara
   K1 / K2 / K3 ....... bg racunarska_sala / bg otvoren_terminal / cg ulaz_u_salu
-  K4 / K5 ............ cg radio_i_mapa / bg predajnik (cg predajnik ako je tu Asistent ili Profesor)
+  K4 / K5 ............ cg radio_i_mapa / bg radio_soba (cg radio_soba ako je tu Asistent ili Profesor)
   T1 / T2 / T3 ....... cg vrata_podruma / cg raskrsnica_ispod_bulevara / bg hodnik_cuvara
-  T4 / T5 ............ bg rub_sume (cg rub_sume uz Kolegu) / bg sumska_cistina -> cg sumska_cistina
-  ODJEK .............. mutna slika mesta finala, epilog bg kraj_odjek
-  KVORUM ............. mesto finala (toplo), cg kraj_kvorum, epilog cg amfiteatar
+  T4 / T5 ............ bg rub_sume (cg rub_sume uz Kolegu) / bg brvnara -> cg brvnara
+  Brvnara i radio soba imaju svoje slike (bg/cg brvnara, bg/cg radio_soba, i plave verzije).
+  Tekst je iz tekst/scenario_novi.txt (sva finala su u brvnari Radio-kluba).
+  ODJEK .............. mutna slika mesta finala (iz K2 B prazna računarska sala), epilog bg kraj_odjek
+  KVORUM ............. brvnara (toplo), cg kraj_kvorum, epilog cg amfiteatar
   EHO ................ mesto finala (tamno), bg kraj_eho, epilog bg hodnik plavo
   ISTINA ............. mesto finala (jako svetlo), bg kraj_istina, epilog cg kraj_istina
   TIŠINA ............. bg fon_noc, epilog bg kraj_tisina

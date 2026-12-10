@@ -50,6 +50,33 @@ define config.has_sound = True
 define config.has_music = True
 define config.has_voice = False
 
+## Brzo čuvanje i brzo učitavanje su izbačeni iz igre (nema ni "Q" strane
+## u ekranu za čuvanje/učitavanje).
+
+define config.has_quicksave = False
+
+## Preskakanje teksta je isključeno (Ctrl, Tab i dugme više ne rade).
+
+define config.allow_skipping = False
+
+init python:
+    for _odjek_kljuc in ("skip", "toggle_skip", "fast_skip"):
+        config.keymap[_odjek_kljuc] = [ ]
+
+
+## Čitanje teksta naglas (self-voicing) je isključeno: taster V, Shift+C,
+## Shift+V i meni pristupačnosti (Shift+A) više ništa ne pale.
+
+init python:
+    for _odjek_kljuc in ("self_voicing", "clipboard_voicing", "debug_voicing", "accessibility"):
+        config.keymap[_odjek_kljuc] = [ ]
+
+    def _odjek_ugasi_citac():
+        _preferences.self_voicing = False
+
+    config.start_callbacks.append(_odjek_ugasi_citac)
+    config.after_load_callbacks.append(_odjek_ugasi_citac)
+
 
 ## To allow the user to play a test sound on the sound or voice channel,
 ## uncomment a line below and use it to set a sample sound to play.
@@ -120,13 +147,13 @@ define config.window_hide_transition = Dissolve(.2)
 ## Controls the default text speed. The default, 0, is infinite, while any other
 ## number is the number of characters per second to type out.
 
-default preferences.text_cps = 40  ## ODJEK: ~40 znakova u sekundi
+default preferences.text_cps = 60  ## ODJEK: ~60 znakova u sekundi
 
 
 ## The default auto-forward delay. Larger numbers lead to longer waits, with 0
 ## to 30 being the valid range.
 
-default preferences.afm_time = 15
+default preferences.afm_time = 8
 
 
 ## Save directory ##############################################################
@@ -228,3 +255,14 @@ init 1 python:
     layout.SLOW_SKIP = "Preskočiti do sledeće odluke?"
     layout.FAST_SKIP_UNSEEN = "Preskočiti nepročitan tekst do sledeće odluke?"
     layout.FAST_SKIP_SEEN = "Preskočiti pročitan tekst do sledeće odluke?"
+
+
+## ODJEK: brži tekst i auto-nastavak. Sačuvana podešavanja bi inače zadržala
+## staru brzinu, pa se nova primeni jednom, pri prvom pokretanju posle izmene.
+init python:
+    def _odjek_brzina():
+        if persistent.odjek_brzina_v != 2:
+            preferences.text_cps = 60
+            preferences.afm_time = 8
+            persistent.odjek_brzina_v = 2
+    config.start_callbacks.append(_odjek_brzina)

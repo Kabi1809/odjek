@@ -13,11 +13,11 @@ init -10 python:
 
     ## Igrivi likovi: ključ foldera, ime, rod (za imena slika), opis.
     LIKOVI = [
-        ("marija", "Marija", "z", u"Četvrta godina. Sedi uz prozor i primeti sve što joj se ne želi reći."),
-        ("andjelija", "Anđelija", "z", u"Četvrta godina. Ume da ostane tiha duže nego što je ugodno."),
-        ("pavle", "Pavle", "m", u"Četvrta godina. Sve zapisuje, i ono što ne razume."),
-        ("andrija", "Andrija", "m", u"Četvrta godina. Ne ostaje tamo gde bi svi ostali."),
-        ("aleksa", "Aleksa", "m", u"Četvrta godina. Pita ono što drugi ne smeju da pitaju."),
+        ("marija", "Marija", "z", u"Četvrta godina. Sedi uz prozor, pa uvek prva zna kad se napolju nešto promeni."),
+        ("andjelija", "Anđelija", "z", u"Četvrta godina. Ume da ćuti dok drugi ne kažu više nego što su hteli."),
+        ("pavle", "Pavle", "m", u"Četvrta godina. Sve zapisuje, i ono što ne razume. Naročito to."),
+        ("andrija", "Andrija", "m", u"Četvrta godina. Kad svi krenu levo, proveri šta je desno."),
+        ("aleksa", "Aleksa", "m", u"Četvrta godina. Pita ono što drugi ne smeju, i ne odustaje od odgovora."),
     ]
     _IZRAZI = {
         "z": {"neutral": "neutralna", "strah": "uplasena", "srecan": "srecna", "ljut": "ljuta"},
@@ -36,31 +36,40 @@ init -10 python:
 
     ## Scene: pozadina, sat, ambijent, jačina ritma (raste kroz igru).
     SCENE = {
-        "0":  dict(bg="bg hol", sat="09:40", amb="hol", ritam=0.0),
-        "D1": dict(bg="cg amfiteatar", sat="10:05", amb="amfiteatar", ritam=0.20),
-        "D2": dict(bg="bg hodnik", sat="10:12", amb="hodnik", ritam=0.35),
+        "0":  dict(bg="bg hol", sat="13:40", amb="hol", ritam=0.0),
+        "D1": dict(bg="cg amfiteatar", sat="14:05", amb="amfiteatar", ritam=0.20),
+        "D2": dict(bg="bg hodnik", sat="14:12", amb="hodnik", ritam=0.35),
         "P1": dict(bg="cg studentska_sluzba", sat="14:20", amb="sluzba", ritam=0.40),
-        "P2": dict(bg="bg arhiva_soba_21", sat="15:10", amb="arhiva", ritam=0.50),
-        "P3": dict(bg="bg arhiva_nocu", sat="18:30", amb="arhiva_vece", ritam=0.65),
-        "P4": dict(bg="cg kancelarija_profesora", sat="16:00", amb="kancelarija", ritam=0.0),
-        "P5": dict(bg="bg amfiteatar_ponoc", sat="23:50", amb=None, ritam=0.90),
-        "K1": dict(bg="bg racunarska_sala", sat="14:30", amb="racunari", ritam=0.40),
-        "K2": dict(bg="bg otvoren_terminal", sat="14:50", amb="terminal", ritam=0.60),
-        "K3": dict(bg="cg ulaz_u_salu", sat="15:05", amb="alarm", ritam=0.55),
-        "K4": dict(bg="cg radio_i_mapa", sat="15:20", amb="radio", ritam=0.55),
-        "K5": dict(bg="bg predajnik", sat="23:30", amb="suma", ritam=0.90),
-        "T1": dict(bg="cg vrata_podruma", sat="16:50", amb="podrum", ritam=0.60),
-        "T2": dict(bg="cg raskrsnica_ispod_bulevara", sat="17:30", amb="tunel", ritam=0.65),
-        "T3": dict(bg="bg hodnik_cuvara", sat="18:10", amb="cuvari", ritam=0.70),
-        "T4": dict(bg="bg rub_sume", sat="20:30", amb="suma", ritam=0.75),
-        "T5": dict(bg="bg sumska_cistina", sat="23:45", amb="vatra", ritam=0.95),
+        "P2": dict(bg="bg arhiva_soba_21", sat="14:50", amb="arhiva", ritam=0.50),
+        "P3": dict(bg="bg arhiva_nocu", sat="17:40", amb="arhiva_vece", ritam=0.65),
+        "P4": dict(bg="cg kancelarija_profesora", sat="15:30", amb="kancelarija", ritam=0.0),
+        "P5": dict(bg="bg brvnara", sat="23:50", amb="vatra", ritam=0.90),
+        "K1": dict(bg="bg racunarska_sala", sat="14:20", amb="racunari", ritam=0.40),
+        "K2": dict(bg="bg otvoren_terminal", sat="14:40", amb="terminal", ritam=0.60),
+        "K3": dict(bg="cg ulaz_u_salu", sat="14:45", amb="alarm", ritam=0.55),
+        "K4": dict(bg="cg radio_i_mapa", sat="15:00", amb="radio", ritam=0.55),
+        "K5": dict(bg="bg radio_soba", sat="23:30", amb="radio", ritam=0.90),
+        "T1": dict(bg="cg vrata_podruma", sat="14:20", amb="podrum", ritam=0.60),
+        "T2": dict(bg="cg raskrsnica_ispod_bulevara", sat="14:50", amb="tunel", ritam=0.65),
+        "T3": dict(bg="bg hodnik_cuvara", sat="15:10", amb="cuvari", ritam=0.70),
+        "T4": dict(bg="bg rub_sume", sat="22:30", amb="suma", ritam=0.75),
+        "T5": dict(bg="bg brvnara", sat="23:45", amb="vatra", ritam=0.95),
     }
+
+    ## Zamenske slike, za slučaj da neka slika nedostaje. Brvnara i radio
+    ## soba sada imaju svoje slike, pa je lista prazna.
+    ZAMENE = {}
+
+    def slika(ime):
+        if not renpy.has_image(ime, exact=True) and ime in ZAMENE:
+            return ZAMENE[ime]
+        return ime
 
     ## Pitanje iznad opcija u svakoj odluci.
     PITANJA = {
         "D1": u"Šta radiš?", "D2": u"Kuda?", "P1": u"Šta joj kažeš?",
         "P2": u"Koju fioku otvaraš?", "P3": u"Šta radiš?", "P4": u"Šta kažeš?",
-        "P5": u"Šta radiš?", "K1": u"Terminal traži lozinku.", "K2": u"Šta radiš sa zapisom?",
+        "P5": u"Šta radiš?", "K1": u"Terminal traži signal.", "K2": u"Šta radiš sa zapisom?",
         "K3": u"Šta mu kažeš?", "K4": u"Šta radiš?", "K5": u"Šta radiš?",
         "T1": u"Ulaziš li u podrum?", "T2": u"Kuda?", "T3": u"Koja vrata?",
         "T4": u"Šta radiš?", "T5": u"Šta radiš?",
@@ -68,26 +77,28 @@ init -10 python:
 
     ## Mesto finala/odluke iz koje se ulazi u kraj (za uvode krajeva).
     MESTO_BG = {
-        "P3": "arhiva_nocu", "P4": "kancelarija_profesora", "P5": "amfiteatar_ponoc",
-        "K2": "otvoren_terminal", "K3": "ulaz_u_salu", "K5": "predajnik",
-        "T4": "rub_sume", "T5": "sumska_cistina",
+        "P3": "arhiva_nocu", "P4": "kancelarija_profesora", "P5": "brvnara",
+        "K2": "racunarska_sala", "K3": "ulaz_u_salu", "K4": "radio_i_mapa", "K5": "radio_soba",
+        "T3": "hodnik_cuvara",
+        "T4": "rub_sume", "T5": "brvnara",
     }
 
     def pozadina(ime):
         """Kad je razum izgubljen, scena se tiho menja u plavu varijantu."""
-        if st.get("razum", 4) < 4 and renpy.has_image(ime + " plavo", exact=True):
+        ime = slika(ime)
+        if razum_izgubljen() and renpy.has_image(ime + " plavo", exact=True):
             return ime + " plavo"
         return ime
 
     def mesto(sa_likovima=False):
         cvor = ulaz[:2] if ulaz else "P5"
-        osnova = MESTO_BG.get(cvor, "amfiteatar_ponoc")
-        if sa_likovima and renpy.has_image("cg " + osnova, exact=True):
-            return "cg " + osnova
-        return "bg " + osnova
+        osnova = MESTO_BG.get(cvor, "brvnara")
+        if sa_likovima and renpy.has_image(slika("cg " + osnova), exact=True):
+            return slika("cg " + osnova)
+        return slika("bg " + osnova)
 
     def razum_izgubljen():
-        return st.get("razum", 4) < 4
+        return st.get("razum", 2) < GRAF["initialState"]["razum"]
 
     def predmeti_hud():
         out = []
@@ -131,7 +142,6 @@ default cvor = ""
 default persistent.krajevi = set()
 default persistent.efekat_zrno = True
 default persistent.efekat_vinjeta = True
-default persistent.efekat_linije = True
 
 ## Likovi. Igrač nema rod; sporedni likovi imaju samo uloge.
 define kolega = Character("Kolega", who_color="#d9b45f")
@@ -167,7 +177,26 @@ transform pojava(y=0.5, trajanje=2.0):
     linear trajanje alpha 1.0
 
 transform portret_mali:
-    fit "contain" xysize (230, 230)
+    fit "contain" xysize (440, 440)
+
+## Razum: pun segment blago diše; izgubljen segment se strese, bljesne crveno i potamni.
+transform razum_pun:
+    alpha 1.0
+    linear 1.6 alpha 0.8
+    linear 1.6 alpha 1.0
+    repeat
+
+transform razum_trese:
+    xoffset 0
+    linear 0.08 xoffset 5
+    linear 0.08 xoffset -5
+    linear 0.08 xoffset 3
+    linear 0.08 xoffset -3
+    linear 0.08 xoffset 0
+
+transform razum_bljesak:
+    alpha 1.0
+    linear 1.4 alpha 0.0
 
 ## Zrno: četiri sličice šuma koje se smenjuju.
 image zrno:
@@ -254,7 +283,26 @@ screen hud():
     if sat:
         text sat style "odjek_mono" size 40 xalign 1.0 xoffset -40 ypos 22
 
-## Odluka u PS2 stilu: lista iznad okvira, trouglasti kursor, zatamnjene opcije.
+    ## Razum kao "health bar": jedan segment po poenu razuma.
+    $ _rmax = GRAF["initialState"]["razum"]
+    $ _r = max(0, min(_rmax, st.get("razum", _rmax)))
+    hbox:
+        xalign 1.0 xoffset -40 ypos 80
+        spacing 8
+        text "RAZUM" style "odjek_mono" size 22 yalign 0.5 color ("#e0c77a" if _r == _rmax else "#7fa0d0")
+        for _i in range(_rmax):
+            if _i < _r:
+                add Solid("#e0c77a" if _r == _rmax else "#7fa0d0") xysize (54, 16) yalign 0.5 at razum_pun
+            else:
+                fixed:
+                    yalign 0.5
+                    xysize (54, 16)
+                    at razum_trese
+                    add Solid("#3a3d48")
+                    add Solid("#d04040") at razum_bljesak
+
+## Odluka u PS2 stilu: lista iznad okvira, trouglasti kursor.
+## Zaključane opcije se ne prikazuju.
 screen odluka(cvor_id, pitanje, opcije):
     modal True
     zorder 60
@@ -280,18 +328,9 @@ screen odluka(cvor_id, pitanje, opcije):
                         spacing 14
                         text "▶" style "odjek_kursor"
                         text o["label"] style "odjek_opcija_tekst"
-            else:
-                frame:
-                    style "odjek_opcija"
-                    hbox:
-                        spacing 14
-                        text "▶" style "odjek_kursor" color "#00000000"
-                        vbox:
-                            text o["label"] style "odjek_opcija_tekst" color "#6b6b66"
-                            text o["razlog"] style "odjek_razlog"
 
     ## Portret izabranog lika uz odluku.
-    add portret(igrac, "strah" if razum_izgubljen() else izraz) at portret_mali xalign 1.0 xoffset -170 yalign 1.0 yoffset -245
+    add portret(igrac, "strah" if razum_izgubljen() else izraz) at portret_mali xalign 1.0 xoffset -120 yalign 1.0 yoffset -245
 
 style odjek_okvir is default:
     background Frame("gui/odjek/okvir.png", 8, 8)
@@ -346,8 +385,6 @@ screen ps2_efekti():
     zorder 200
     if persistent.efekat_zrno:
         add "zrno"
-    if persistent.efekat_linije:
-        add "gui/odjek/linije.png"
     if persistent.efekat_vinjeta:
         add "gui/odjek/vinjeta.png"
 
